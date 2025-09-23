@@ -1,0 +1,26 @@
+method_name: sft
+
+
+llm_model: meta-llama/Llama-2-7b-hf
+
+
+dataset:
+  name: steam
+  path: data/steam-sft-cans20
+  prompt: prompt/game.txt
+
+
+hyperparameters:
+
+  batch_size: 256
+  learning_rate: 5e-5
+  num_train_epochs: 5 
+  eval_step: 0.1
+  cutoff_len: 512
+
+  batch_size_per_gpu: 128
+
+
+wandb:
+  wandb_project: xpo4rec-steam
+  wandb_name: sft

@@ -1,0 +1,42 @@
+method_name: eqpo
+
+
+llm_model: meta-llama/Llama-2-7b-hf
+
+
+dataset:
+  name: steam
+  path: data/steam-sft-cans20
+  prompt: prompt/game.txt
+
+
+hyperparameters:
+
+  batch_size: 128
+  learning_rate: 1e-5 
+  num_train_epochs: 5 
+  eval_step: 0.1
+  cutoff_len: 512
+
+  batch_size_per_gpu: 16
+
+  beta: 2.0
+  neg_num: 1
+  gamma: 0.4
+  para_lambda: 0.1
+
+
+
+loss:
+  base_objective: simpo
+  use_ref: True
+  use_lenth_norm: False
+  with_nll: False
+  with_chosen_weight: True
+  ref_form: '{policy}/{reference}'
+  use_margin_std: True
+  prob_model: bt_relu
+
+wandb:
+  wandb_project: xpo4rec-steam
+  wandb_name: eqpo
