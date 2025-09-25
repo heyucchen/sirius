@@ -79,7 +79,6 @@ def train(
         setup_logging(log_filename, use_loggerwriter = False, config=config)
 
     else:
-        print("正在从checkpoint恢复训练...")
         output_path = checkpoint_path
 
         checkpoint_config_path = os.join(checkpoint_path, "logs", "training_config.yaml")
