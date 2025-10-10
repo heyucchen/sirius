@@ -460,33 +460,6 @@ class SIRIUSTrainer(Trainer):
         prefix = "eval_" if train_eval == "eval" else ""
         if self.prob_model in ["relu", "bt_relu"]:
             metrics[f"{prefix}loss_zero_ratio"] = loss_zero_ratio.cpu().numpy().mean()
-        metrics[f"{prefix}xpo_loss_max"] = losses.max().detach().cpu().numpy().mean()  #.mean() transfer numpy scalar to python scalar
-        metrics[f"{prefix}xpo_loss_min"] = losses.min().detach().cpu().numpy().mean()
-        metrics[f"{prefix}xpo_loss_var"] = losses.var().detach().cpu().numpy().mean()
-        metrics[f"{prefix}xpo_rewards/chosen"] = chosen_rewards.cpu().numpy().mean()
-        for key in rejected_rewards:
-            metrics[f"{prefix}rewards/{key}"] = rejected_rewards[key].cpu().numpy().mean()
-        metrics[f"{prefix}rewards/accuracies"] = reward_accuracies.cpu().numpy().mean()
-        for key in rejected_rewards:
-            metrics[f"{prefix}rewards/margins-{key}"] = (chosen_rewards - rejected_rewards[key]).cpu().numpy().mean()
-            metrics[f"{prefix}rewards/margins_max-{key}"] = (chosen_rewards - rejected_rewards[key]).max().detach().cpu().numpy().mean()  
-            metrics[f"{prefix}rewards/margins_min-{key}"] = (chosen_rewards - rejected_rewards[key]).min().detach().cpu().numpy().mean()
-            metrics[f"{prefix}rewards/margins_var-{key}"] = (chosen_rewards - rejected_rewards[key]).var().detach().cpu().numpy().mean()
-        for key in policy_rejected_logps:    
-            metrics[f"{prefix}logps/rejected-{key}"] = policy_rejected_logps[key].detach().cpu().numpy().mean()
-            metrics[f"{prefix}logps/rejected_max-{key}"] = policy_rejected_logps[key].max().detach().cpu().numpy().mean()  
-            metrics[f"{prefix}logps/rejected_min-{key}"] = policy_rejected_logps[key].min().detach().cpu().numpy().mean()
-            metrics[f"{prefix}logps/rejected_var-{key}"] = policy_rejected_logps[key].var().detach().cpu().numpy().mean()
-        metrics[f"{prefix}logps/chosen"] = policy_chosen_logps.detach().cpu().numpy().mean()
-        metrics[f"{prefix}logps/chosen_max"] = policy_chosen_logps.max().detach().cpu().numpy().mean()  
-        metrics[f"{prefix}logps/chosen_min"] = policy_chosen_logps.min().detach().cpu().numpy().mean()
-        metrics[f"{prefix}logps/chosen_var"] = policy_chosen_logps.var().detach().cpu().numpy().mean()
-        for key in policy_rejected_logits:    
-            metrics[f"{prefix}logits/rejected-{key}"] = policy_rejected_logits[key].detach().cpu().numpy().mean()
-        metrics[f"{prefix}logits/chosen"] = policy_chosen_logits.detach().cpu().numpy().mean()
-        for key in margins_constant:    
-            metrics[f"{prefix}margin_constant-{key}"] = margins_constant[key].detach().cpu().numpy().mean()
-
         return loss, metrics
 
     def compute_loss(
