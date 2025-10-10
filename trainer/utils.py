@@ -44,16 +44,6 @@ class DPODataCollatorWithPadding:
         chosen: str,
         rejected: Dict[str, str],
     ) -> Dict:
-        """Tokenize a single batch element.
-
-        At this stage, we don't convert to PyTorch tensors yet; we just handle the truncation
-            in case the prompt + chosen or prompt + rejected responses is/are too long. First
-            we truncate the prompt; if we're still too long, we truncate the chosen/rejected.
-
-        We also create the labels for the chosen/rejected responses, which are of length equal to
-            the sum of the length of the prompt and the chosen/rejected response, with
-            label_pad_token_id  for the prompt tokens.
-        """
         chosen_tokens = self.tokenizer(chosen, add_special_tokens=False)
         prompt_tokens = self.tokenizer(prompt, add_special_tokens=False)
         rejected_tokens = {}
@@ -139,7 +129,6 @@ class DPODataCollatorWithPadding:
         padded_batch = {}
         for k in batch[0].keys():
             if k.endswith("_input_ids") or k.endswith("_attention_mask") or k.endswith("_labels"):
-                # adapted from https://stackoverflow.com/questions/73256206
                 if "prompt" in k:
                     to_pad = [torch.LongTensor(ex[k][::-1]) for ex in batch]
                 else:
